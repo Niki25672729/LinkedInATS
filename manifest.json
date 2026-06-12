@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "LinkedIn ATS Scorer",
+  "version": "1.0",
+  "description": "Checks your resume against LinkedIn job descriptions using Gemini AI.",
+  "permissions": [
+    "storage",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "https://www.linkedin.com/*",
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self'; connect-src https://generativelanguage.googleapis.com; object-src 'none'; base-uri 'none';"
+  },
+  "action": {
+    "default_popup": "options.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.linkedin.com/*"
+      ],
+      "js": ["content.js"]
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "libs/pdfjs/pdf.min.js",
+        "libs/pdfjs/pdf.worker.min.js"
+      ],
+      "matches": ["https://www.linkedin.com/*"]
+    }
+  ]
+}
